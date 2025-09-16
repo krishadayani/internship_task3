@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced Styling and JavaScript - Task 3</title>
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --panel: #ffffff;
+      --muted: #64748b;
+      --text: #0f172a;
+      --accent: #2563eb;
+      --accent-2: #10b981;
+      --error: #dc2626;
+      --warn: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% 0%, #ffffff 0%, var(--bg) 70%);
+      line-height: 1.6;
+    }
+
+    html { scroll-behavior: smooth; }
+    section { scroll-margin-top: 80px; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(6px);
+      background: color-mix(in srgb, #ffffff 85%, transparent);
+      border-bottom: 1px solid #e5e7eb;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+    }
+
+    .brand .dot {
+      width: 14px; height: 14px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+    }
+
+    h1 { font-size: clamp(20px, 3vw, 28px); margin: 0; }
+    p.lead { color: var(--muted); margin: 6px 0 0 0; font-size: 14px; }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      margin: 10px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    nav a:hover { border-color: color-mix(in srgb, var(--accent) 40%, #1f2937); }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+    }
+
+    .card h2 { margin-top: 0; font-size: clamp(18px, 2.6vw, 24px); }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .btn {
+      appearance: none; border: none; cursor: pointer;
+      background: linear-gradient(90deg, var(--accent), #1d4ed8);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: transform .06s ease, filter .2s ease;
+    }
+    .btn:hover { filter: brightness(1.05); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn.secondary {
+      background: #ffffff; color: var(--text); font-weight: 600;
+      border: 1px solid #e5e7eb;
+    }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .quiz-q { margin: 12px 0; padding: 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e5e7eb; }
+    .quiz-q legend { font-weight: 700; margin-bottom: 8px; }
+    .quiz-q label { display: block; padding: 6px 8px; margin: 4px 0; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+    .quiz-q input { margin-right: 8px; }
+    .quiz-q label:hover { background: #f1f5f9; border-color: #e2e8f0; }
+
+    .result { font-weight: 700; margin-top: 8px; }
+    .ok { color: var(--accent); }
+    .bad { color: var(--error); }
+
+    .api-box pre { white-space: pre-wrap; word-wrap: break-word; }
+    .skeleton { height: 1em; width: 100%; border-radius: 4px; background: linear-gradient(90deg, #e5e7eb, #f1f5f9, #e5e7eb); background-size: 200% 100%; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%{ background-position: 0% 0 } 100%{ background-position: 200% 0 } }
+
+    @media (min-width: 600px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      nav { justify-content: space-between; }
+    }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: 1.2fr 1fr 1fr; }
+      body { font-size: 17px; }
+      section { scroll-margin-top: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <h1>Advanced Styling and JavaScript — Task 3</h1>
+        </div>
+      </div>
+      <nav>
+        <a href="#responsive">1) Responsive Layout</a>
+        <a href="#quiz">2) Interactive Quiz</a>
+        <a href="#api">3) API Fetch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="responsive" class="grid">
+      <article class="card">
+        <h2>1) Responsive Design Using Media Queries</h2>
+      </article>
+
+      <article class="card">
+        <h2>Fluid Panel</h2>
+      </article>
+    </section>
+
+    <section id="quiz" class="card" style="margin-top:16px;">
+      <h2>2) Interactive JavaScript Quiz</h2>
+
+      <form id="quiz-form">
+        <fieldset class="quiz-q">
+          <legend>Q1. Which CSS rule helps create different layouts for various screen sizes?</legend>
+          <label><input type="radio" name="q1" value="a" /> display: grid</label>
+          <label><input type="radio" name="q1" value="b" /> flex-wrap</label>
+          <label><input type="radio" name="q1" value="c" /> @media queries</label>
+        </fieldset>
+
+        <fieldset class="quiz-q">
+          <legend>Q2. Which method is used in JavaScript to fetch data from a URL?</legend>
+          <label><input type="radio" name="q2" value="a" /> document.querySelector</label>
+          <label><input type="radio" name="q2" value="b" /> fetch()</label>
+          <label><input type="radio" name="q2" value="c" /> setTimeout</label>
+        </fieldset>
+
+        <fieldset class="quiz-q">
+          <legend>Q3. What does 'responsive design' primarily aim to achieve?</legend>
+          <label><input type="radio" name="q3" value="a" /> Faster JavaScript execution</label>
+          <label><input type="radio" name="q3" value="b" /> Visual consistency across devices and screen sizes</label>
+          <label><input type="radio" name="q3" value="c" /> More HTML elements on the page</label>
+        </fieldset>
+
+        <div class="row">
+          <button type="button" class="btn" id="submit-quiz">Submit</button>
+          <button type="reset" class="btn secondary" id="reset-quiz">Reset</button>
+        </div>
+        <div id="quiz-result" class="result" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section id="api" class="card" style="margin:16px 0;">
+      <h2>3) Fetch Data from an API</h2>
+      <div class="row">
+        <button class="btn" id="get-joke">Get a Random Joke</button>
+        <button class="btn secondary" id="clear-joke">Clear</button>
+      </div>
+      <div class="api-box" style="margin-top:12px;">
+        <div id="joke-status" class="muted"></div>
+        <pre id="joke-text"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function quizModule(){
+      const answers = { q1: 'c', q2: 'b', q3: 'b' };
+      const form = document.getElementById('quiz-form');
+      const submitBtn = document.getElementById('submit-quiz');
+      const resetBtn = document.getElementById('reset-quiz');
+      const result = document.getElementById('quiz-result');
+
+      function grade(){
+        let score = 0; let total = Object.keys(answers).length;
+        for (const key of Object.keys(answers)){
+          const selected = form.querySelector(`input[name="${key}"]:checked`);
+          if (selected && selected.value === answers[key]) score++;
+        }
+        result.textContent = `You scored ${score} / ${total}.`;
+        result.className = 'result ' + (score === total ? 'ok' : (score === 0 ? 'bad' : ''));
+      }
+
+      submitBtn.addEventListener('click', grade);
+      resetBtn.addEventListener('click', () => {
+        result.textContent = '';
+        result.className = 'result';
+      });
+    })();
+
+    (function apiModule(){
+      const getBtn = document.getElementById('get-joke');
+      const clearBtn = document.getElementById('clear-joke');
+      const out = document.getElementById('joke-text');
+      const status = document.getElementById('joke-status');
+
+      function setLoading(){
+        status.innerHTML = '<span class="skeleton" style="display:inline-block; width:60%"></span>';
+        out.textContent = '';
+      }
+      function setError(msg){ status.innerHTML = `<span style="color: var(--error)">Error:</span> ${msg}`; }
+      function setOk(){ status.innerHTML = '<span style="color: var(--accent)">Loaded</span>'; }
+
+      async function fetchJoke(){
+        setLoading();
+        try {
+          const res = await fetch('https://icanhazdadjoke.com/', { headers: { 'Accept': 'application/json' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          out.textContent = data.joke || 'No joke text found';
+          setOk();
+        } catch (err){
+          try {
+            const r2 = await fetch('https://official-joke-api.appspot.com/random_joke');
+            if (!r2.ok) throw new Error('HTTP ' + r2.status);
+            const d2 = await r2.json();
+            out.textContent = `${d2.setup} — ${d2.punchline}`;
+            setOk();
+          } catch (e2){
+            setError(err.message + ' / fallback: ' + e2.message);
+          }
+        }
+      }
+
+      getBtn.addEventListener('click', fetchJoke);
+      clearBtn.addEventListener('click', () => { out.textContent = ''; status.textContent = ''; });
+    })();
+  </script>
+</body>
+</html>
